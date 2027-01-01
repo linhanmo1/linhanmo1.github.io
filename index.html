@@ -3,7 +3,7 @@
 <head>
 <meta name="msvalidate.01" content="354DF7FEA1DBBC96649D18A4048CE18A" />
 <meta charset="UTF-8">
-<title>四站直达 · Navigation</title>
+<title>五站直达 · Navigation</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -138,6 +138,7 @@
   .card:nth-child(2) { animation-delay: .32s; }
   .card:nth-child(3) { animation-delay: .42s; }
   .card:nth-child(4) { animation-delay: .52s; }
+  .card:nth-child(5) { animation-delay: .62s; }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(34px) scale(.96); }
@@ -181,6 +182,7 @@
     place-items: center;
     font-size: 29px;
     line-height: 1;
+    flex-shrink: 0;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.14);
     box-shadow: inset 0 0 22px -8px var(--c);
@@ -221,19 +223,63 @@
     transform: translateX(5px);
   }
 
+  /* ── 第五张：Surf 通栏横版卡片 ── */
+  .card.wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    min-height: 132px;
+    padding: 26px 90px 26px 28px;
+  }
+  .card.wide h2 { margin-top: 0; }
+  .card.wide .arrow {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .card.wide:hover .arrow { transform: translate(5px, -50%); }
+
+  .badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 12px;
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .24em;
+    padding: 4px 8px 4px 12px;
+    border-radius: 999px;
+    color: var(--c);
+    border: 1px solid var(--c);
+    background: rgba(255,255,255,.04);
+    box-shadow: 0 0 16px -6px var(--c);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: .55; }
+    50%      { opacity: 1; }
+  }
+
   footer {
     margin-top: 40px;
     text-align: center;
     font-size: .8rem;
     letter-spacing: .08em;
     color: rgba(230,235,255,.32);
-    animation: fadeUp .9s .7s ease both;
+    animation: fadeUp .9s .8s ease both;
   }
 
   @media (max-width: 640px) {
     body { padding: 40px 16px; }
     .grid { grid-template-columns: 1fr; gap: 16px; }
     .card { padding: 22px 22px 28px; min-height: 168px; }
+    .card.wide {
+      min-height: 120px;
+      padding: 20px 74px 20px 22px;
+      gap: 16px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -255,7 +301,7 @@
 
     <header>
       <span class="tag">✦ NAVIGATION ✦</span>
-      <h1>四站直达</h1>
+      <h1>五站直达</h1>
       <p class="sub">挑一个，去看看</p>
     </header>
 
@@ -293,6 +339,14 @@
         <span class="arrow">→</span>
       </a>
 
+      <a class="card wide" style="--c:#22d3ee"
+         href="https://linhanmo1.github.io/surf"
+         target="_blank" rel="noopener noreferrer">
+        <div class="icon">🏄</div>
+        <h2>Surf<span class="badge">NEW</span></h2>
+        <span class="arrow">→</span>
+      </a>
+
     </nav>
 
     <footer>© Linhanmo · 点击卡片将在新标签页打开</footer>
@@ -301,8 +355,8 @@
 
   <script>
     document.querySelectorAll('.card').forEach(function (el) {
-      el.addEventListener('animationend', function () {
-        el.style.animation = 'none';
+      el.addEventListener('animationend', function (e) {
+        if (e.target === el) el.style.animation = 'none';
       }, { once: true });
     });
   </script>
