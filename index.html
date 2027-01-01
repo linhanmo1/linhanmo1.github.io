@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四站直达 · Navigation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+    background: #05070f;
+    color: #e6ebff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 20px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .55;
+    pointer-events: none;
+    z-index: 0;
+    animation: bob 18s ease-in-out infinite;
+  }
+  .o1 { width: 440px; height: 440px; background: #1d4ed8; top: -140px; left: -120px; }
+  .o2 { width: 420px; height: 420px; background: #a21caf; bottom: -160px; right: -120px; animation-delay: -6s; }
+  .o3 { width: 320px; height: 320px; background: #0891b2; top: 45%; left: 55%; animation-delay: -11s; }
+
+  @keyframes bob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(40px, -50px) scale(1.15); }
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: .72rem;
+    letter-spacing: .34em;
+    color: #8ea2ff;
+    border: 1px solid rgba(142,162,255,.35);
+    border-radius: 999px;
+    padding: 7px 18px 7px 22px;
+    margin-bottom: 22px;
+    background: rgba(142,162,255,.07);
+    animation: fadeUp .8s ease both;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: .04em;
+    line-height: 1.15;
+    background: linear-gradient(100deg, #7dd3fc, #c4b5fd, #f0abfc, #7dd3fc);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 8s linear infinite, fadeUp .8s .08s ease both;
+  }
+
+  .sub {
+    margin-top: 14px;
+    font-size: .98rem;
+    color: rgba(230,235,255,.55);
+    letter-spacing: .06em;
+    animation: fadeUp .8s .16s ease both;
+  }
+
+  @keyframes shimmer {
+    to { background-position: 300% 0; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 188px;
+    padding: 28px 28px 34px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.11);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: transform .38s cubic-bezier(.2,.8,.2,1),
+                box-shadow .38s ease,
+                border-color .38s ease;
+    animation: rise .75s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card:nth-child(1) { animation-delay: .22s; }
+  .card:nth-child(2) { animation-delay: .32s; }
+  .card:nth-child(3) { animation-delay: .42s; }
+  .card:nth-child(4) { animation-delay: .52s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(34px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--c), transparent);
+    opacity: .55;
+    transition: opacity .38s;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -45%;
+    background: radial-gradient(circle at 50% 50%, var(--c), transparent 62%);
+    opacity: 0;
+    transition: opacity .45s ease;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-9px) scale(1.022);
+    border-color: var(--c);
+    box-shadow: 0 20px 46px -16px var(--c),
+                0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .card:hover::before { opacity: .26; }
+  .card:hover::after  { opacity: 1; }
+
+  .icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    line-height: 1;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: inset 0 0 22px -8px var(--c);
+    transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .42s;
+  }
+  .card:hover .icon {
+    transform: scale(1.13) rotate(-7deg);
+    box-shadow: 0 0 26px -4px var(--c), inset 0 0 24px -6px var(--c);
+  }
+
+  .card h2 {
+    margin-top: 20px;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    opacity: .55;
+    transition: all .38s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .arrow {
+    background: var(--c);
+    border-color: var(--c);
+    color: #05070f;
+    opacity: 1;
+    transform: translateX(5px);
+  }
+
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: rgba(230,235,255,.32);
+    animation: fadeUp .9s .7s ease both;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 40px 16px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .card { padding: 22px 22px 28px; min-height: 168px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+
+  <main class="wrap">
+
+    <header>
+      <span class="tag">✦ NAVIGATION ✦</span>
+      <h1>四站直达</h1>
+      <p class="sub">挑一个，去看看</p>
+    </header>
+
+    <nav class="grid">
+
+      <a class="card" style="--c:#4ade80"
+         href="https://linhanmo1.github.io/dino"
+         target="_blank" rel="noopener noreferrer">
+        <div class="icon">🦖</div>
+        <h2>Dino</h2>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" style="--c:#38bdf8"
+         href="https://linhanmo1.github.io/country"
+         target="_blank" rel="noopener noreferrer">
+        <div class="icon">🌍</div>
+        <h2>Country</h2>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" style="--c:#fbbf24"
+         href="https://linhanmo1.github.io/gaokao"
+         target="_blank" rel="noopener noreferrer">
+        <div class="icon">📚</div>
+        <h2>Gaokao</h2>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" style="--c:#a78bfa"
+         href="https://linhanmo1.github.io/silicon"
+         target="_blank" rel="noopener noreferrer">
+        <div class="icon">🛰️</div>
+        <h2>Silicon</h2>
+        <span class="arrow">→</span>
+      </a>
+
+    </nav>
+
+    <footer>© Linhanmo · 点击卡片将在新标签页打开</footer>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('.card').forEach(function (el) {
+      el.addEventListener('animationend', function () {
+        el.style.animation = 'none';
+      }, { once: true });
+    });
+  </script>
+
+</body>
+</html>
